@@ -1,0 +1,4751 @@
+{
+  "date": "2026-12-19",
+  "scope": "Isolated local preview and mocked current Google Sheet adapter; real Sheets, Drive and Google formulas not exercised",
+  "results": [
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-01",
+      "scenario": "Partly advance / PI / full collection",
+      "term": "Partly Advance Partly PI",
+      "route": "PI",
+      "mode": "RTGS",
+      "gst": 18,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-01",
+          "expected": "QA-20261219-01",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "PI waits for generation before Collections",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "RTGS",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "QA-20261219-01-DOC",
+          "expected": "QA-20261219-01-DOC",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (18%)",
+          "expected": "Yes (18%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-1",
+          "expected": "QA-UTR-1",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        },
+        {
+          "name": "Delivered and fully paid order closes",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-01",
+            "doNo": "QA-20261219-01",
+            "po": "QA-PO-1",
+            "party": "QA Test Customer 1",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-01-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-1"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-01-DOC",
+            "part": "QA-20261219-01-PART1",
+            "type": "PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-01-DOC",
+            "partyPo": "QA-PO-1",
+            "partyName": "QA Test Customer 1",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "generatedPi",
+          "f": {
+            "savedId": "QA-20261219-01-GPI",
+            "invoiceNo": "QA/PI/2026-27/1",
+            "invoiceDate": "2026-12-18",
+            "firm": "Purab",
+            "orderId": "QA-20261219-01",
+            "orderNo": "QA-PO-1",
+            "docId": "QA-20261219-01-DOC",
+            "partId": "QA-20261219-01-PART1",
+            "buyerName": "QA Test Customer 1",
+            "piQty": 10,
+            "totalInvoice": 1180
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-01-DOC",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-1",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-1",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 10
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-01",
+        "doNo": "QA-20261219-01",
+        "po": "QA-PO-1",
+        "party": "QA Test Customer 1",
+        "product": "QA Refractory",
+        "firm": "Purab",
+        "term": 0,
+        "qty": 10,
+        "rate": 100,
+        "advance": 20,
+        "retention": 0,
+        "delivered": 10,
+        "complete": "2026-12-18",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-01-DOC",
+            "part": "QA-20261219-01-PART1",
+            "type": "PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-01-DOC",
+            "partyPo": "QA-PO-1",
+            "partyName": "QA Test Customer 1",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-01-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-1"
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "QA-20261219-01-DOC",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-1",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-1",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ],
+        "ship": [
+          {
+            "date": "2026-12-18",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-02",
+      "scenario": "Partly advance / PR / half quantity and partial payment",
+      "term": "Partly Advance Partly PI",
+      "route": "PR",
+      "mode": "NEFT",
+      "gst": 18,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-02",
+          "expected": "QA-20261219-02",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 5,
+          "expected": 5,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "actual": "Part Payment",
+          "expected": "Part Payment",
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "NEFT",
+          "expected": "NEFT",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "QA-20261219-02-DOC",
+          "expected": "QA-20261219-02-DOC",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (18%)",
+          "expected": "Yes (18%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-2",
+          "expected": "QA-UTR-2",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        },
+        {
+          "name": "Fully paid partial PR moves to Collections History",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-02",
+            "doNo": "QA-20261219-02",
+            "po": "QA-PO-2",
+            "party": "QA Test Customer 2",
+            "product": "QA Refractory",
+            "firm": "Madhya",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-02-PART1",
+            "type": "PR",
+            "qty": 5,
+            "amount": 590,
+            "partyPo": "QA-PO-2"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-02-DOC",
+            "part": "QA-20261219-02-PART1",
+            "type": "PR",
+            "amount": 590,
+            "qty": 5,
+            "paymentType": "Part Payment",
+            "uniqueNo": "QA-20261219-02-DOC",
+            "partyPo": "QA-PO-2",
+            "partyName": "QA Test Customer 2",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-02-DOC",
+            "amount": 590,
+            "tds": 0,
+            "mode": "NEFT",
+            "utr": "QA-UTR-2",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-2",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-02",
+        "doNo": "QA-20261219-02",
+        "po": "QA-PO-2",
+        "party": "QA Test Customer 2",
+        "product": "QA Refractory",
+        "firm": "Madhya",
+        "term": 0,
+        "qty": 10,
+        "rate": 100,
+        "advance": 20,
+        "retention": 0,
+        "delivered": 0,
+        "complete": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-02-DOC",
+            "part": "QA-20261219-02-PART1",
+            "type": "PR",
+            "amount": 590,
+            "qty": 5,
+            "paymentType": "Part Payment",
+            "uniqueNo": "QA-20261219-02-DOC",
+            "partyPo": "QA-PO-2",
+            "partyName": "QA Test Customer 2",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-02-PART1",
+            "type": "PR",
+            "qty": 5,
+            "amount": 590,
+            "partyPo": "QA-PO-2"
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "QA-20261219-02-DOC",
+            "amount": 590,
+            "tds": 0,
+            "mode": "NEFT",
+            "utr": "QA-UTR-2",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-2",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-03",
+      "scenario": "100% Advance / advance PI / collection",
+      "term": "100% Advance",
+      "route": "PI",
+      "mode": "RTGS",
+      "gst": 18,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-03",
+          "expected": "QA-20261219-03",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Advance PI survives reload",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "RTGS",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "QA-20261219-03-ADV",
+          "expected": "QA-20261219-03-ADV",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (18%)",
+          "expected": "Yes (18%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-3",
+          "expected": "QA-UTR-3",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        },
+        {
+          "name": "Delivered and fully paid order closes",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-03",
+            "doNo": "QA-20261219-03",
+            "po": "QA-PO-3",
+            "party": "QA Test Customer 3",
+            "product": "QA Refractory",
+            "firm": "RKL",
+            "term": 1,
+            "qty": 10,
+            "rate": 100,
+            "advance": 100,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-03-ADV",
+            "type": "Advance PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-03-ADV",
+            "partyPo": "QA-PO-3",
+            "partyName": "QA Test Customer 3",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-03-ADV",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-3",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-3",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 10
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-03",
+        "doNo": "QA-20261219-03",
+        "po": "QA-PO-3",
+        "party": "QA Test Customer 3",
+        "product": "QA Refractory",
+        "firm": "RKL",
+        "term": 1,
+        "qty": 10,
+        "rate": 100,
+        "advance": 100,
+        "retention": 0,
+        "delivered": 10,
+        "complete": "2026-12-18",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-03-ADV",
+            "type": "Advance PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-03-ADV",
+            "partyPo": "QA-PO-3",
+            "partyName": "QA Test Customer 3",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "QA-20261219-03-ADV",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-3",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-3",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ],
+        "ship": [
+          {
+            "date": "2026-12-18",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-04",
+      "scenario": "100% Advance / paid first / PR selection",
+      "term": "100% Advance",
+      "route": "PR",
+      "mode": "Cash",
+      "gst": 18,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-04",
+          "expected": "QA-20261219-04",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Advance fully settled",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Prepaid document has no pending collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-04",
+            "doNo": "QA-20261219-04",
+            "po": "QA-PO-4",
+            "party": "QA Test Customer 4",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 1,
+            "qty": 10,
+            "rate": 100,
+            "advance": 100,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "amount": 1180,
+            "tds": 0,
+            "mode": "Cash",
+            "paymentType": "100% Payment",
+            "utr": "QA-PREPAID"
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-04-PART1",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-4"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-04-DOC",
+            "part": "QA-20261219-04-PART1",
+            "type": "PR",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-04-DOC",
+            "partyPo": "QA-PO-4",
+            "partyName": "QA Test Customer 4",
+            "lastDate": "2026-12-28"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-04",
+        "doNo": "QA-20261219-04",
+        "po": "QA-PO-4",
+        "party": "QA Test Customer 4",
+        "product": "QA Refractory",
+        "firm": "Purab",
+        "term": 1,
+        "qty": 10,
+        "rate": 100,
+        "advance": 100,
+        "retention": 0,
+        "delivered": 0,
+        "complete": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-04-DOC",
+            "part": "QA-20261219-04-PART1",
+            "type": "PR",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-04-DOC",
+            "partyPo": "QA-PO-4",
+            "partyName": "QA Test Customer 4",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-04-PART1",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-4"
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "Cash",
+            "paymentType": "100% Payment",
+            "utr": "QA-PREPAID"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-05",
+      "scenario": "100% After Delivery / full payment / cheque",
+      "term": "100% After Delivery",
+      "route": "Direct collection",
+      "mode": "Cheque",
+      "gst": 18,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-05",
+          "expected": "QA-20261219-05",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "name": "After Delivery bypasses Type Of Payment",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Partial delivery remains Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Full delivery moves to History",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "Cheque",
+          "expected": "Cheque",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (18%)",
+          "expected": "Yes (18%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-5",
+          "expected": "QA-UTR-5",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        },
+        {
+          "name": "Delivered and fully paid order closes",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-05",
+            "doNo": "QA-20261219-05",
+            "po": "QA-PO-5",
+            "party": "QA Test Customer 5",
+            "product": "QA Refractory",
+            "firm": "Madhya",
+            "term": 2,
+            "qty": 10,
+            "rate": 100,
+            "advance": 0,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 4
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 6
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "Cheque",
+            "utr": "QA-UTR-5",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-5",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-05",
+        "doNo": "QA-20261219-05",
+        "po": "QA-PO-5",
+        "party": "QA Test Customer 5",
+        "product": "QA Refractory",
+        "firm": "Madhya",
+        "term": 2,
+        "qty": 10,
+        "rate": 100,
+        "advance": 0,
+        "retention": 0,
+        "delivered": 10,
+        "complete": "2026-12-18",
+        "docs": [],
+        "parts": [],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "Cheque",
+            "utr": "QA-UTR-5",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-5",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ],
+        "ship": [
+          {
+            "date": "2026-12-18",
+            "qty": 4
+          },
+          {
+            "date": "2026-12-18",
+            "qty": 6
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-06",
+      "scenario": "100% After Delivery / partial payment + TDS",
+      "term": "100% After Delivery",
+      "route": "Direct collection",
+      "mode": "UPI",
+      "gst": 18,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-06",
+          "expected": "QA-20261219-06",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "name": "After Delivery bypasses Type Of Payment",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Partial delivery remains Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Full delivery moves to History",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "UPI",
+          "expected": "UPI",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "Part Payment",
+          "expected": "Part Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (18%)",
+          "expected": "Yes (18%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-6",
+          "expected": "QA-UTR-6",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        },
+        {
+          "name": "Partial collection stays Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-06",
+            "doNo": "QA-20261219-06",
+            "po": "QA-PO-6",
+            "party": "QA Test Customer 6",
+            "product": "QA Refractory",
+            "firm": "RKL",
+            "term": 2,
+            "qty": 10,
+            "rate": 100,
+            "advance": 0,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 4
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 6
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "",
+            "amount": 580,
+            "tds": 10,
+            "mode": "UPI",
+            "utr": "QA-UTR-6",
+            "paymentType": "Part Payment",
+            "partyPo": "QA-PO-6",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-06",
+        "doNo": "QA-20261219-06",
+        "po": "QA-PO-6",
+        "party": "QA Test Customer 6",
+        "product": "QA Refractory",
+        "firm": "RKL",
+        "term": 2,
+        "qty": 10,
+        "rate": 100,
+        "advance": 0,
+        "retention": 0,
+        "delivered": 10,
+        "complete": "2026-12-18",
+        "docs": [],
+        "parts": [],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 580,
+            "tds": 10,
+            "mode": "UPI",
+            "utr": "QA-UTR-6",
+            "paymentType": "Part Payment",
+            "partyPo": "QA-PO-6",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ],
+        "ship": [
+          {
+            "date": "2026-12-18",
+            "qty": 4
+          },
+          {
+            "date": "2026-12-18",
+            "qty": 6
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-07",
+      "scenario": "PI / without GST",
+      "term": "Partly Advance Partly PI",
+      "route": "PI",
+      "mode": "Cash",
+      "gst": 0,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-07",
+          "expected": "QA-20261219-07",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1000,
+          "expected": 1000,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1000,
+          "expected": 1000,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1000,
+          "expected": 1000,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "PI waits for generation before Collections",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 180,
+          "expected": 180,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "Cash",
+          "expected": "Cash",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "QA-20261219-07-DOC",
+          "expected": "QA-20261219-07-DOC",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "No",
+          "expected": "No",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-7",
+          "expected": "QA-UTR-7",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-07",
+            "doNo": "QA-20261219-07",
+            "po": "QA-PO-7",
+            "party": "QA Test Customer 7",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-07-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1000,
+            "partyPo": "QA-PO-7"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-07-DOC",
+            "part": "QA-20261219-07-PART1",
+            "type": "PI",
+            "amount": 1000,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-07-DOC",
+            "partyPo": "QA-PO-7",
+            "partyName": "QA Test Customer 7",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "generatedPi",
+          "f": {
+            "savedId": "QA-20261219-07-GPI",
+            "invoiceNo": "QA/PI/2026-27/7",
+            "invoiceDate": "2026-12-18",
+            "firm": "Purab",
+            "orderId": "QA-20261219-07",
+            "orderNo": "QA-PO-7",
+            "docId": "QA-20261219-07-DOC",
+            "partId": "QA-20261219-07-PART1",
+            "buyerName": "QA Test Customer 7",
+            "piQty": 10,
+            "totalInvoice": 1000
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-07-DOC",
+            "amount": 1000,
+            "tds": 0,
+            "mode": "Cash",
+            "utr": "QA-UTR-7",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-7",
+            "transport": 25,
+            "gstType": "No",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-07",
+        "doNo": "QA-20261219-07",
+        "po": "QA-PO-7",
+        "party": "QA Test Customer 7",
+        "product": "QA Refractory",
+        "firm": "Purab",
+        "term": 0,
+        "qty": 10,
+        "rate": 100,
+        "advance": 20,
+        "retention": 0,
+        "delivered": 0,
+        "complete": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-07-DOC",
+            "part": "QA-20261219-07-PART1",
+            "type": "PI",
+            "amount": 1000,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-07-DOC",
+            "partyPo": "QA-PO-7",
+            "partyName": "QA Test Customer 7",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-07-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1000,
+            "partyPo": "QA-PO-7"
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "QA-20261219-07-DOC",
+            "amount": 1000,
+            "tds": 0,
+            "mode": "Cash",
+            "utr": "QA-UTR-7",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-7",
+            "transport": 25,
+            "gstType": "No",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-08",
+      "scenario": "PR / GST 5%",
+      "term": "Partly Advance Partly PI",
+      "route": "PR",
+      "mode": "UPI",
+      "gst": 5,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-08",
+          "expected": "QA-20261219-08",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1050,
+          "expected": 1050,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1050,
+          "expected": 1050,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1050,
+          "expected": 1050,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 130,
+          "expected": 130,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "UPI",
+          "expected": "UPI",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "QA-20261219-08-DOC",
+          "expected": "QA-20261219-08-DOC",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (5%)",
+          "expected": "Yes (5%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-8",
+          "expected": "QA-UTR-8",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-08",
+            "doNo": "QA-20261219-08",
+            "po": "QA-PO-8",
+            "party": "QA Test Customer 8",
+            "product": "QA Refractory",
+            "firm": "Madhya",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-08-PART1",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1050,
+            "partyPo": "QA-PO-8"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-08-DOC",
+            "part": "QA-20261219-08-PART1",
+            "type": "PR",
+            "amount": 1050,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-08-DOC",
+            "partyPo": "QA-PO-8",
+            "partyName": "QA Test Customer 8",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-08-DOC",
+            "amount": 1050,
+            "tds": 0,
+            "mode": "UPI",
+            "utr": "QA-UTR-8",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-8",
+            "transport": 25,
+            "gstType": "Yes (5%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-08",
+        "doNo": "QA-20261219-08",
+        "po": "QA-PO-8",
+        "party": "QA Test Customer 8",
+        "product": "QA Refractory",
+        "firm": "Madhya",
+        "term": 0,
+        "qty": 10,
+        "rate": 100,
+        "advance": 20,
+        "retention": 0,
+        "delivered": 0,
+        "complete": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-08-DOC",
+            "part": "QA-20261219-08-PART1",
+            "type": "PR",
+            "amount": 1050,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-08-DOC",
+            "partyPo": "QA-PO-8",
+            "partyName": "QA Test Customer 8",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-08-PART1",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1050,
+            "partyPo": "QA-PO-8"
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "QA-20261219-08-DOC",
+            "amount": 1050,
+            "tds": 0,
+            "mode": "UPI",
+            "utr": "QA-UTR-8",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-8",
+            "transport": 25,
+            "gstType": "Yes (5%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-09",
+      "scenario": "PI / GST 28%",
+      "term": "Partly Advance Partly PI",
+      "route": "PI",
+      "mode": "NEFT",
+      "gst": 28,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-09",
+          "expected": "QA-20261219-09",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1180,
+          "expected": 1280,
+          "pass": false
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "PI waits for generation before Collections",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "NEFT",
+          "expected": "NEFT",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "QA-20261219-09-DOC",
+          "expected": "QA-20261219-09-DOC",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (28%)",
+          "expected": "Yes (28%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-9",
+          "expected": "QA-UTR-9",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-09",
+            "doNo": "QA-20261219-09",
+            "po": "QA-PO-9",
+            "party": "QA Test Customer 9",
+            "product": "QA Refractory",
+            "firm": "RKL",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-09-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-9"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-09-DOC",
+            "part": "QA-20261219-09-PART1",
+            "type": "PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-09-DOC",
+            "partyPo": "QA-PO-9",
+            "partyName": "QA Test Customer 9",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "generatedPi",
+          "f": {
+            "savedId": "QA-20261219-09-GPI",
+            "invoiceNo": "QA/PI/2026-27/9",
+            "invoiceDate": "2026-12-18",
+            "firm": "RKL",
+            "orderId": "QA-20261219-09",
+            "orderNo": "QA-PO-9",
+            "docId": "QA-20261219-09-DOC",
+            "partId": "QA-20261219-09-PART1",
+            "buyerName": "QA Test Customer 9",
+            "piQty": 10,
+            "totalInvoice": 1180
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-09-DOC",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "NEFT",
+            "utr": "QA-UTR-9",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-9",
+            "transport": 25,
+            "gstType": "Yes (28%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-09",
+        "doNo": "QA-20261219-09",
+        "po": "QA-PO-9",
+        "party": "QA Test Customer 9",
+        "product": "QA Refractory",
+        "firm": "RKL",
+        "term": 0,
+        "qty": 10,
+        "rate": 100,
+        "advance": 20,
+        "retention": 0,
+        "delivered": 0,
+        "complete": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-09-DOC",
+            "part": "QA-20261219-09-PART1",
+            "type": "PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-09-DOC",
+            "partyPo": "QA-PO-9",
+            "partyName": "QA Test Customer 9",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-09-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-9"
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "QA-20261219-09-DOC",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "NEFT",
+            "utr": "QA-UTR-9",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-9",
+            "transport": 25,
+            "gstType": "Yes (28%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "local-preview",
+      "id": "QA-20261219-10",
+      "scenario": "PR / two separate partial selections",
+      "term": "Partly Advance Partly PI",
+      "route": "PR",
+      "mode": "RTGS",
+      "gst": 18,
+      "pass": true,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-10",
+          "expected": "QA-20261219-10",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 354,
+          "expected": 354,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 354,
+          "expected": 354,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Both selections retained",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "name": "Selected quantities total 5",
+          "actual": 5,
+          "expected": 5,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 354,
+          "expected": 354,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 826,
+          "expected": 826,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "RTGS",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "QA-20261219-10-DOC",
+          "expected": "QA-20261219-10-DOC",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "actual": "100% Payment",
+          "expected": "100% Payment",
+          "pass": true
+        },
+        {
+          "name": "Receipt transport preserved",
+          "actual": 25,
+          "expected": 25,
+          "pass": true
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "actual": "Yes (18%)",
+          "expected": "Yes (18%)",
+          "pass": true
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "QA-UTR-10",
+          "expected": "QA-UTR-10",
+          "pass": true
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "https://example.com/qa-receipt.pdf",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": true
+        },
+        {
+          "name": "Partially settled order remains Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-10",
+            "doNo": "QA-20261219-10",
+            "po": "QA-PO-10",
+            "party": "QA Test Customer 10",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-10-PART1",
+            "type": "PR",
+            "qty": 3,
+            "amount": 354,
+            "partyPo": "QA-PO-10"
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-10-PART2",
+            "type": "PR",
+            "qty": 2,
+            "amount": 236,
+            "partyPo": "QA-PO-10"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-10-DOC",
+            "part": "QA-20261219-10-PART2",
+            "type": "PR",
+            "amount": 354,
+            "qty": 3,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-10-DOC",
+            "partyPo": "QA-PO-10",
+            "partyName": "QA Test Customer 10",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-10-DOC",
+            "amount": 354,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-10",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-10",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "date": "2026-12-18",
+        "id": "QA-20261219-10",
+        "doNo": "QA-20261219-10",
+        "po": "QA-PO-10",
+        "party": "QA Test Customer 10",
+        "product": "QA Refractory",
+        "firm": "Purab",
+        "term": 0,
+        "qty": 10,
+        "rate": 100,
+        "advance": 20,
+        "retention": 0,
+        "delivered": 0,
+        "complete": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-10-DOC",
+            "part": "QA-20261219-10-PART2",
+            "type": "PR",
+            "amount": 354,
+            "qty": 3,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-10-DOC",
+            "partyPo": "QA-PO-10",
+            "partyName": "QA Test Customer 10",
+            "lastDate": "2026-12-28"
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-10-PART1",
+            "type": "PR",
+            "qty": 3,
+            "amount": 354,
+            "partyPo": "QA-PO-10"
+          },
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-10-PART2",
+            "type": "PR",
+            "qty": 2,
+            "amount": 236,
+            "partyPo": "QA-PO-10"
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "QA-20261219-10-DOC",
+            "amount": 354,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-10",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-10",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-01",
+      "scenario": "Partly advance / PI / full collection",
+      "term": "Partly Advance Partly PI",
+      "route": "PI",
+      "mode": "RTGS",
+      "gst": 18,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-01",
+          "expected": "QA-20261219-01",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "PI waits for generation before Collections",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "RTGS",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "QA-20261219-01-DOC",
+          "pass": false
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "Yes (18%)",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-1",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        },
+        {
+          "name": "Delivered and fully paid order closes",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-01",
+            "doNo": "QA-20261219-01",
+            "po": "QA-PO-1",
+            "party": "QA Test Customer 1",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-01-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-1"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-01-DOC",
+            "part": "PPI-7",
+            "type": "PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-01-DOC",
+            "partyPo": "QA-PO-1",
+            "partyName": "QA Test Customer 1",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "generatedPi",
+          "f": {
+            "savedId": "QA-20261219-01-GPI",
+            "invoiceNo": "QA/PI/2026-27/1",
+            "invoiceDate": "2026-12-18",
+            "firm": "Purab",
+            "orderId": "QA-20261219-01",
+            "orderNo": "QA-PO-1",
+            "docId": "QA-20261219-01-DOC",
+            "partId": "PPI-7",
+            "buyerName": "QA Test Customer 1",
+            "piQty": 10,
+            "totalInvoice": 1180
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-01-DOC",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-1",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-1",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 10
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-01",
+        "doNo": "QA-20261219-01",
+        "po": "QA-PO-1",
+        "date": "2026-12-18",
+        "firm": "Purab",
+        "party": "QA Test Customer 1",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 10,
+        "rate": 100,
+        "term": 0,
+        "advance": 20,
+        "retention": 0,
+        "complete": "2026-12-18",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-01-DOC",
+            "type": "PI",
+            "part": "PPI-7",
+            "amount": 1180,
+            "link": "",
+            "partyPo": "QA-PO-1",
+            "partyName": "QA Test Customer 1",
+            "qty": 10
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "PPI-7",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": [
+          {
+            "date": "2026-12-18",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-02",
+      "scenario": "Partly advance / PR / half quantity and partial payment",
+      "term": "Partly Advance Partly PI",
+      "route": "PR",
+      "mode": "NEFT",
+      "gst": 18,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-02",
+          "expected": "QA-20261219-02",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 5,
+          "pass": false
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 590,
+          "pass": false
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 590,
+          "pass": false
+        },
+        {
+          "name": "Document payment type preserved",
+          "expected": "Part Payment",
+          "pass": false
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "NEFT",
+          "pass": false
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "QA-20261219-02-DOC",
+          "pass": false
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "Yes (18%)",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-2",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        },
+        {
+          "name": "Fully paid partial PR moves to Collections History",
+          "actual": 0,
+          "expected": 1,
+          "pass": false
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-02",
+            "doNo": "QA-20261219-02",
+            "po": "QA-PO-2",
+            "party": "QA Test Customer 2",
+            "product": "QA Refractory",
+            "firm": "Madhya",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-02-PART1",
+            "type": "PR",
+            "qty": 5,
+            "amount": 590,
+            "partyPo": "QA-PO-2"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-02-DOC",
+            "part": "PPR-8",
+            "type": "PR",
+            "amount": 590,
+            "qty": 5,
+            "paymentType": "Part Payment",
+            "uniqueNo": "QA-20261219-02-DOC",
+            "partyPo": "QA-PO-2",
+            "partyName": "QA Test Customer 2",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-02-DOC",
+            "amount": 590,
+            "tds": 0,
+            "mode": "NEFT",
+            "utr": "QA-UTR-2",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-2",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-02",
+        "doNo": "QA-20261219-02",
+        "po": "QA-PO-2",
+        "date": "2026-12-18",
+        "firm": "Madhya",
+        "party": "QA Test Customer 2",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 0,
+        "rate": 100,
+        "term": 0,
+        "advance": 20,
+        "retention": 0,
+        "complete": "",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-02-DOC",
+            "type": "PR",
+            "part": "PPR-8",
+            "amount": 1180,
+            "link": "",
+            "partyPo": "QA-PO-2",
+            "partyName": "QA Test Customer 2",
+            "qty": 10
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "PPR-8",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1180
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 590,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": []
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-03",
+      "scenario": "100% Advance / advance PI / collection",
+      "term": "100% Advance",
+      "route": "PI",
+      "mode": "RTGS",
+      "gst": 18,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-03",
+          "expected": "QA-20261219-03",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Advance PI survives reload",
+          "actual": false,
+          "expected": true,
+          "pass": false
+        },
+        {
+          "name": "Workflow completes",
+          "pass": false,
+          "error": "Advance PI save returned success but no document exists after reload"
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-03",
+            "doNo": "QA-20261219-03",
+            "po": "QA-PO-3",
+            "party": "QA Test Customer 3",
+            "product": "QA Refractory",
+            "firm": "RKL",
+            "term": 1,
+            "qty": 10,
+            "rate": 100,
+            "advance": 100,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-03-ADV",
+            "type": "Advance PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-03-ADV",
+            "partyPo": "QA-PO-3",
+            "partyName": "QA Test Customer 3",
+            "lastDate": "2026-12-28"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-03",
+        "doNo": "QA-20261219-03",
+        "po": "QA-PO-3",
+        "date": "2026-12-18",
+        "firm": "RKL",
+        "party": "QA Test Customer 3",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 0,
+        "rate": 100,
+        "term": 1,
+        "advance": 100,
+        "retention": 0,
+        "complete": "",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [],
+        "parts": [],
+        "pay": [],
+        "ship": []
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-04",
+      "scenario": "100% Advance / paid first / PR selection",
+      "term": "100% Advance",
+      "route": "PR",
+      "mode": "Cash",
+      "gst": 18,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-04",
+          "expected": "QA-20261219-04",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Advance fully settled",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Workflow completes",
+          "pass": false,
+          "error": "Check amount or quantity."
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-04",
+            "doNo": "QA-20261219-04",
+            "po": "QA-PO-4",
+            "party": "QA Test Customer 4",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 1,
+            "qty": 10,
+            "rate": 100,
+            "advance": 100,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "amount": 1180,
+            "tds": 0,
+            "mode": "Cash",
+            "paymentType": "100% Payment",
+            "utr": "QA-PREPAID"
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-04-PART1",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-4"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-04-DOC",
+            "part": "PPR-10",
+            "type": "PR",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-04-DOC",
+            "partyPo": "QA-PO-4",
+            "partyName": "QA Test Customer 4",
+            "lastDate": "2026-12-28"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-04",
+        "doNo": "QA-20261219-04",
+        "po": "QA-PO-4",
+        "date": "2026-12-18",
+        "firm": "Purab",
+        "party": "QA Test Customer 4",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 0,
+        "rate": 100,
+        "term": 1,
+        "advance": 100,
+        "retention": 0,
+        "complete": "",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "PPR-10",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1180
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": []
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-05",
+      "scenario": "100% After Delivery / full payment / cheque",
+      "term": "100% After Delivery",
+      "route": "Direct collection",
+      "mode": "Cheque",
+      "gst": 18,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-05",
+          "expected": "QA-20261219-05",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "name": "After Delivery bypasses Type Of Payment",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Partial delivery remains Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Full delivery moves to History",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "Cheque",
+          "pass": false
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "Yes (18%)",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-5",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        },
+        {
+          "name": "Delivered and fully paid order closes",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-05",
+            "doNo": "QA-20261219-05",
+            "po": "QA-PO-5",
+            "party": "QA Test Customer 5",
+            "product": "QA Refractory",
+            "firm": "Madhya",
+            "term": 2,
+            "qty": 10,
+            "rate": 100,
+            "advance": 0,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 4
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 6
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "Cheque",
+            "utr": "QA-UTR-5",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-5",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-05",
+        "doNo": "QA-20261219-05",
+        "po": "QA-PO-5",
+        "date": "2026-12-18",
+        "firm": "Madhya",
+        "party": "QA Test Customer 5",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 10,
+        "rate": 100,
+        "term": 2,
+        "advance": 0,
+        "retention": 0,
+        "complete": "2026-12-18",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [],
+        "parts": [],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": [
+          {
+            "date": "2026-12-18",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-06",
+      "scenario": "100% After Delivery / partial payment + TDS",
+      "term": "100% After Delivery",
+      "route": "Direct collection",
+      "mode": "UPI",
+      "gst": 18,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-06",
+          "expected": "QA-20261219-06",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "name": "After Delivery bypasses Type Of Payment",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Partial delivery remains Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Full delivery moves to History",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 590,
+          "expected": 590,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "UPI",
+          "pass": false
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 10,
+          "pass": false
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "",
+          "pass": true
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "Part Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "Yes (18%)",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-6",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        },
+        {
+          "name": "Partial collection stays Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-06",
+            "doNo": "QA-20261219-06",
+            "po": "QA-PO-6",
+            "party": "QA Test Customer 6",
+            "product": "QA Refractory",
+            "firm": "RKL",
+            "term": 2,
+            "qty": 10,
+            "rate": 100,
+            "advance": 0,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 4
+          }
+        },
+        {
+          "kind": "ship",
+          "f": {
+            "qty": 6
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "",
+            "amount": 580,
+            "tds": 10,
+            "mode": "UPI",
+            "utr": "QA-UTR-6",
+            "paymentType": "Part Payment",
+            "partyPo": "QA-PO-6",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-06",
+        "doNo": "QA-20261219-06",
+        "po": "QA-PO-6",
+        "date": "2026-12-18",
+        "firm": "RKL",
+        "party": "QA Test Customer 6",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 10,
+        "rate": 100,
+        "term": 2,
+        "advance": 0,
+        "retention": 0,
+        "complete": "2026-12-18",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [],
+        "parts": [],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 590,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": [
+          {
+            "date": "2026-12-18",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-07",
+      "scenario": "PI / without GST",
+      "term": "Partly Advance Partly PI",
+      "route": "PI",
+      "mode": "Cash",
+      "gst": 0,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-07",
+          "expected": "QA-20261219-07",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1000,
+          "expected": 1000,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1000,
+          "pass": false
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 1000,
+          "pass": false
+        },
+        {
+          "name": "Document payment type preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "PI waits for generation before Collections",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 180,
+          "expected": 180,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "Cash",
+          "pass": false
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "QA-20261219-07-DOC",
+          "pass": false
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "No",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-7",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-07",
+            "doNo": "QA-20261219-07",
+            "po": "QA-PO-7",
+            "party": "QA Test Customer 7",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-07-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1000,
+            "partyPo": "QA-PO-7"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-07-DOC",
+            "part": "PPI-11",
+            "type": "PI",
+            "amount": 1000,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-07-DOC",
+            "partyPo": "QA-PO-7",
+            "partyName": "QA Test Customer 7",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "generatedPi",
+          "f": {
+            "savedId": "QA-20261219-07-GPI",
+            "invoiceNo": "QA/PI/2026-27/7",
+            "invoiceDate": "2026-12-18",
+            "firm": "Purab",
+            "orderId": "QA-20261219-07",
+            "orderNo": "QA-PO-7",
+            "docId": "QA-20261219-07-DOC",
+            "partId": "PPI-11",
+            "buyerName": "QA Test Customer 7",
+            "piQty": 10,
+            "totalInvoice": 1000
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-07-DOC",
+            "amount": 1000,
+            "tds": 0,
+            "mode": "Cash",
+            "utr": "QA-UTR-7",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-7",
+            "transport": 25,
+            "gstType": "No",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-07",
+        "doNo": "QA-20261219-07",
+        "po": "QA-PO-7",
+        "date": "2026-12-18",
+        "firm": "Purab",
+        "party": "QA Test Customer 7",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 0,
+        "rate": 100,
+        "term": 0,
+        "advance": 20,
+        "retention": 0,
+        "complete": "",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-07-DOC",
+            "type": "PI",
+            "part": "PPI-11",
+            "amount": 1180,
+            "link": "",
+            "partyPo": "QA-PO-7",
+            "partyName": "QA Test Customer 7",
+            "qty": 10
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "PPI-11",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 1000,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": []
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-08",
+      "scenario": "PR / GST 5%",
+      "term": "Partly Advance Partly PI",
+      "route": "PR",
+      "mode": "UPI",
+      "gst": 5,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-08",
+          "expected": "QA-20261219-08",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1050,
+          "expected": 1050,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1050,
+          "pass": false
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 1050,
+          "pass": false
+        },
+        {
+          "name": "Document payment type preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 130,
+          "expected": 130,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "UPI",
+          "pass": false
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "QA-20261219-08-DOC",
+          "pass": false
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "Yes (5%)",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-8",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-08",
+            "doNo": "QA-20261219-08",
+            "po": "QA-PO-8",
+            "party": "QA Test Customer 8",
+            "product": "QA Refractory",
+            "firm": "Madhya",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-08-PART1",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1050,
+            "partyPo": "QA-PO-8"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-08-DOC",
+            "part": "PPR-12",
+            "type": "PR",
+            "amount": 1050,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-08-DOC",
+            "partyPo": "QA-PO-8",
+            "partyName": "QA Test Customer 8",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-08-DOC",
+            "amount": 1050,
+            "tds": 0,
+            "mode": "UPI",
+            "utr": "QA-UTR-8",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-8",
+            "transport": 25,
+            "gstType": "Yes (5%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-08",
+        "doNo": "QA-20261219-08",
+        "po": "QA-PO-8",
+        "date": "2026-12-18",
+        "firm": "Madhya",
+        "party": "QA Test Customer 8",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 0,
+        "rate": 100,
+        "term": 0,
+        "advance": 20,
+        "retention": 0,
+        "complete": "",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-08-DOC",
+            "type": "PR",
+            "part": "PPR-12",
+            "amount": 1180,
+            "link": "",
+            "partyPo": "QA-PO-8",
+            "partyName": "QA Test Customer 8",
+            "qty": 10
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "PPR-12",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1180
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 1050,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": []
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-09",
+      "scenario": "PI / GST 28%",
+      "term": "Partly Advance Partly PI",
+      "route": "PI",
+      "mode": "NEFT",
+      "gst": 28,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-09",
+          "expected": "QA-20261219-09",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 1180,
+          "expected": 1280,
+          "pass": false
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 1180,
+          "pass": true
+        },
+        {
+          "name": "Document payment type preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "PI waits for generation before Collections",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "NEFT",
+          "pass": false
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "QA-20261219-09-DOC",
+          "pass": false
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "Yes (28%)",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-9",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-09",
+            "doNo": "QA-20261219-09",
+            "po": "QA-PO-9",
+            "party": "QA Test Customer 9",
+            "product": "QA Refractory",
+            "firm": "RKL",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-09-PART1",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180,
+            "partyPo": "QA-PO-9"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-09-DOC",
+            "part": "PPI-13",
+            "type": "PI",
+            "amount": 1180,
+            "qty": 10,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-09-DOC",
+            "partyPo": "QA-PO-9",
+            "partyName": "QA Test Customer 9",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "generatedPi",
+          "f": {
+            "savedId": "QA-20261219-09-GPI",
+            "invoiceNo": "QA/PI/2026-27/9",
+            "invoiceDate": "2026-12-18",
+            "firm": "RKL",
+            "orderId": "QA-20261219-09",
+            "orderNo": "QA-PO-9",
+            "docId": "QA-20261219-09-DOC",
+            "partId": "PPI-13",
+            "buyerName": "QA Test Customer 9",
+            "piQty": 10,
+            "totalInvoice": 1180
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-09-DOC",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "NEFT",
+            "utr": "QA-UTR-9",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-9",
+            "transport": 25,
+            "gstType": "Yes (28%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-09",
+        "doNo": "QA-20261219-09",
+        "po": "QA-PO-9",
+        "date": "2026-12-18",
+        "firm": "RKL",
+        "party": "QA Test Customer 9",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 0,
+        "rate": 100,
+        "term": 0,
+        "advance": 20,
+        "retention": 0,
+        "complete": "",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-09-DOC",
+            "type": "PI",
+            "part": "PPI-13",
+            "amount": 1180,
+            "link": "",
+            "partyPo": "QA-PO-9",
+            "partyName": "QA Test Customer 9",
+            "qty": 10
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "PPI-13",
+            "type": "PI",
+            "qty": 10,
+            "amount": 1180
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 1180,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": []
+      }
+    },
+    {
+      "environment": "google-sheet-adapter-mock",
+      "id": "QA-20261219-10",
+      "scenario": "PR / two separate partial selections",
+      "term": "Partly Advance Partly PI",
+      "route": "PR",
+      "mode": "RTGS",
+      "gst": 18,
+      "pass": false,
+      "checks": [
+        {
+          "name": "Created order",
+          "actual": "QA-20261219-10",
+          "expected": "QA-20261219-10",
+          "pass": true
+        },
+        {
+          "name": "Term preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Selected GST amount",
+          "actual": 354,
+          "expected": 354,
+          "pass": true
+        },
+        {
+          "name": "Selected quantity survives reload",
+          "actual": 10,
+          "expected": 3,
+          "pass": false
+        },
+        {
+          "name": "Selected amount survives reload",
+          "actual": 1180,
+          "expected": 354,
+          "pass": false
+        },
+        {
+          "name": "Correct document queue",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Both selections retained",
+          "actual": 1,
+          "expected": 2,
+          "pass": false
+        },
+        {
+          "name": "Selected quantities total 5",
+          "actual": 10,
+          "expected": 5,
+          "pass": false
+        },
+        {
+          "name": "Document survives reload",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Document amount preserved",
+          "actual": 1180,
+          "expected": 354,
+          "pass": false
+        },
+        {
+          "name": "Document payment type preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Document enters Collections",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "Balance after collection",
+          "actual": 826,
+          "expected": 826,
+          "pass": true
+        },
+        {
+          "name": "Receipt mode preserved",
+          "actual": "RTGS",
+          "expected": "RTGS",
+          "pass": true
+        },
+        {
+          "name": "Receipt tds preserved",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "name": "Receipt ref preserved",
+          "actual": "",
+          "expected": "QA-20261219-10-DOC",
+          "pass": false
+        },
+        {
+          "name": "Receipt paymentType preserved",
+          "expected": "100% Payment",
+          "pass": false
+        },
+        {
+          "name": "Receipt transport preserved",
+          "expected": 25,
+          "pass": false
+        },
+        {
+          "name": "Receipt gstType preserved",
+          "expected": "Yes (18%)",
+          "pass": false
+        },
+        {
+          "name": "Receipt utr preserved",
+          "actual": "",
+          "expected": "QA-UTR-10",
+          "pass": false
+        },
+        {
+          "name": "Receipt link preserved",
+          "actual": "",
+          "expected": "https://example.com/qa-receipt.pdf",
+          "pass": false
+        },
+        {
+          "name": "Partially settled order remains Pending",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        }
+      ],
+      "operations": [
+        {
+          "kind": "Orders",
+          "f": {
+            "id": "QA-20261219-10",
+            "doNo": "QA-20261219-10",
+            "po": "QA-PO-10",
+            "party": "QA Test Customer 10",
+            "product": "QA Refractory",
+            "firm": "Purab",
+            "term": 0,
+            "qty": 10,
+            "rate": 100,
+            "advance": 20,
+            "retention": 0,
+            "delivered": 0,
+            "complete": "",
+            "docs": [],
+            "parts": [],
+            "pay": []
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-10-PART1",
+            "type": "PR",
+            "qty": 3,
+            "amount": 354,
+            "partyPo": "QA-PO-10"
+          }
+        },
+        {
+          "kind": "parts",
+          "f": {
+            "id": "QA-20261219-10-PART2",
+            "type": "PR",
+            "qty": 2,
+            "amount": 236,
+            "partyPo": "QA-PO-10"
+          }
+        },
+        {
+          "kind": "docs",
+          "f": {
+            "id": "QA-20261219-10-DOC",
+            "part": "PPR-14",
+            "type": "PR",
+            "amount": 354,
+            "qty": 3,
+            "paymentType": "100% Payment",
+            "uniqueNo": "QA-20261219-10-DOC",
+            "partyPo": "QA-PO-10",
+            "partyName": "QA Test Customer 10",
+            "lastDate": "2026-12-28"
+          }
+        },
+        {
+          "kind": "pay",
+          "f": {
+            "ref": "QA-20261219-10-DOC",
+            "amount": 354,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "QA-UTR-10",
+            "paymentType": "100% Payment",
+            "partyPo": "QA-PO-10",
+            "transport": 25,
+            "gstType": "Yes (18%)",
+            "link": "https://example.com/qa-receipt.pdf"
+          }
+        }
+      ],
+      "final": {
+        "id": "QA-20261219-10",
+        "doNo": "QA-20261219-10",
+        "po": "QA-PO-10",
+        "date": "2026-12-18",
+        "firm": "Purab",
+        "party": "QA Test Customer 10",
+        "product": "QA Refractory",
+        "qty": 10,
+        "unit": "MT",
+        "delivered": 0,
+        "rate": 100,
+        "term": 0,
+        "advance": 20,
+        "retention": 0,
+        "complete": "",
+        "transporterType": "",
+        "paymentToBeTaken": "Yes",
+        "retentionPayment": "No",
+        "manager": "",
+        "gstin": "",
+        "address": "",
+        "contactPerson": "",
+        "whatsapp": "",
+        "receivedFrom": "",
+        "customerCategory": "",
+        "applicationType": "",
+        "alumina": "0%",
+        "iron": "0%",
+        "packagingType": "",
+        "leadTimeFactory": "",
+        "tcRequired": "",
+        "leadTimePayment": "",
+        "foc": "No",
+        "piDueDate": "",
+        "refNo": "0",
+        "specificConcern": "",
+        "link": "",
+        "docs": [
+          {
+            "date": "2026-12-18",
+            "id": "QA-20261219-10-DOC",
+            "type": "PR",
+            "part": "PPR-14",
+            "amount": 1180,
+            "link": "",
+            "partyPo": "QA-PO-10",
+            "partyName": "QA Test Customer 10",
+            "qty": 10
+          }
+        ],
+        "parts": [
+          {
+            "date": "2026-12-18",
+            "id": "PPR-14",
+            "type": "PR",
+            "qty": 10,
+            "amount": 1180
+          }
+        ],
+        "pay": [
+          {
+            "date": "2026-12-18",
+            "ref": "",
+            "amount": 354,
+            "tds": 0,
+            "mode": "RTGS",
+            "utr": "",
+            "link": ""
+          }
+        ],
+        "ship": []
+      }
+    }
+  ]
+}

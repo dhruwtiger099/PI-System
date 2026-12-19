@@ -1,0 +1,588 @@
+{
+  "orders": [
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-10",
+      "doNo": "QA-20261219-10",
+      "po": "QA-PO-10",
+      "party": "QA Test Customer 10",
+      "product": "QA Refractory",
+      "firm": "Purab",
+      "term": 0,
+      "qty": 10,
+      "rate": 100,
+      "advance": 20,
+      "retention": 0,
+      "delivered": 0,
+      "complete": "",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-10-DOC",
+          "part": "QA-20261219-10-PART2",
+          "type": "PR",
+          "amount": 354,
+          "qty": 3,
+          "paymentType": "100% Payment",
+          "uniqueNo": "QA-20261219-10-DOC",
+          "partyPo": "QA-PO-10",
+          "partyName": "QA Test Customer 10",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-10-PART1",
+          "type": "PR",
+          "qty": 3,
+          "amount": 354,
+          "partyPo": "QA-PO-10"
+        },
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-10-PART2",
+          "type": "PR",
+          "qty": 2,
+          "amount": 236,
+          "partyPo": "QA-PO-10"
+        }
+      ],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "QA-20261219-10-DOC",
+          "amount": 354,
+          "tds": 0,
+          "mode": "RTGS",
+          "utr": "QA-UTR-10",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-10",
+          "transport": 25,
+          "gstType": "Yes (18%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-09",
+      "doNo": "QA-20261219-09",
+      "po": "QA-PO-9",
+      "party": "QA Test Customer 9",
+      "product": "QA Refractory",
+      "firm": "RKL",
+      "term": 0,
+      "qty": 10,
+      "rate": 100,
+      "advance": 20,
+      "retention": 0,
+      "delivered": 0,
+      "complete": "",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-09-DOC",
+          "part": "QA-20261219-09-PART1",
+          "type": "PI",
+          "amount": 1180,
+          "qty": 10,
+          "paymentType": "100% Payment",
+          "uniqueNo": "QA-20261219-09-DOC",
+          "partyPo": "QA-PO-9",
+          "partyName": "QA Test Customer 9",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-09-PART1",
+          "type": "PI",
+          "qty": 10,
+          "amount": 1180,
+          "partyPo": "QA-PO-9"
+        }
+      ],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "QA-20261219-09-DOC",
+          "amount": 1180,
+          "tds": 0,
+          "mode": "NEFT",
+          "utr": "QA-UTR-9",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-9",
+          "transport": 25,
+          "gstType": "Yes (28%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-08",
+      "doNo": "QA-20261219-08",
+      "po": "QA-PO-8",
+      "party": "QA Test Customer 8",
+      "product": "QA Refractory",
+      "firm": "Madhya",
+      "term": 0,
+      "qty": 10,
+      "rate": 100,
+      "advance": 20,
+      "retention": 0,
+      "delivered": 0,
+      "complete": "",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-08-DOC",
+          "part": "QA-20261219-08-PART1",
+          "type": "PR",
+          "amount": 1050,
+          "qty": 10,
+          "paymentType": "100% Payment",
+          "uniqueNo": "QA-20261219-08-DOC",
+          "partyPo": "QA-PO-8",
+          "partyName": "QA Test Customer 8",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-08-PART1",
+          "type": "PR",
+          "qty": 10,
+          "amount": 1050,
+          "partyPo": "QA-PO-8"
+        }
+      ],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "QA-20261219-08-DOC",
+          "amount": 1050,
+          "tds": 0,
+          "mode": "UPI",
+          "utr": "QA-UTR-8",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-8",
+          "transport": 25,
+          "gstType": "Yes (5%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-07",
+      "doNo": "QA-20261219-07",
+      "po": "QA-PO-7",
+      "party": "QA Test Customer 7",
+      "product": "QA Refractory",
+      "firm": "Purab",
+      "term": 0,
+      "qty": 10,
+      "rate": 100,
+      "advance": 20,
+      "retention": 0,
+      "delivered": 0,
+      "complete": "",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-07-DOC",
+          "part": "QA-20261219-07-PART1",
+          "type": "PI",
+          "amount": 1000,
+          "qty": 10,
+          "paymentType": "100% Payment",
+          "uniqueNo": "QA-20261219-07-DOC",
+          "partyPo": "QA-PO-7",
+          "partyName": "QA Test Customer 7",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-07-PART1",
+          "type": "PI",
+          "qty": 10,
+          "amount": 1000,
+          "partyPo": "QA-PO-7"
+        }
+      ],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "QA-20261219-07-DOC",
+          "amount": 1000,
+          "tds": 0,
+          "mode": "Cash",
+          "utr": "QA-UTR-7",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-7",
+          "transport": 25,
+          "gstType": "No",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-06",
+      "doNo": "QA-20261219-06",
+      "po": "QA-PO-6",
+      "party": "QA Test Customer 6",
+      "product": "QA Refractory",
+      "firm": "RKL",
+      "term": 2,
+      "qty": 10,
+      "rate": 100,
+      "advance": 0,
+      "retention": 0,
+      "delivered": 10,
+      "complete": "2026-12-18",
+      "docs": [],
+      "parts": [],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "",
+          "amount": 580,
+          "tds": 10,
+          "mode": "UPI",
+          "utr": "QA-UTR-6",
+          "paymentType": "Part Payment",
+          "partyPo": "QA-PO-6",
+          "transport": 25,
+          "gstType": "Yes (18%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ],
+      "ship": [
+        {
+          "date": "2026-12-18",
+          "qty": 4
+        },
+        {
+          "date": "2026-12-18",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-05",
+      "doNo": "QA-20261219-05",
+      "po": "QA-PO-5",
+      "party": "QA Test Customer 5",
+      "product": "QA Refractory",
+      "firm": "Madhya",
+      "term": 2,
+      "qty": 10,
+      "rate": 100,
+      "advance": 0,
+      "retention": 0,
+      "delivered": 10,
+      "complete": "2026-12-18",
+      "docs": [],
+      "parts": [],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "",
+          "amount": 1180,
+          "tds": 0,
+          "mode": "Cheque",
+          "utr": "QA-UTR-5",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-5",
+          "transport": 25,
+          "gstType": "Yes (18%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ],
+      "ship": [
+        {
+          "date": "2026-12-18",
+          "qty": 4
+        },
+        {
+          "date": "2026-12-18",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-04",
+      "doNo": "QA-20261219-04",
+      "po": "QA-PO-4",
+      "party": "QA Test Customer 4",
+      "product": "QA Refractory",
+      "firm": "Purab",
+      "term": 1,
+      "qty": 10,
+      "rate": 100,
+      "advance": 100,
+      "retention": 0,
+      "delivered": 0,
+      "complete": "",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-04-DOC",
+          "part": "QA-20261219-04-PART1",
+          "type": "PR",
+          "amount": 1180,
+          "qty": 10,
+          "paymentType": "100% Payment",
+          "uniqueNo": "QA-20261219-04-DOC",
+          "partyPo": "QA-PO-4",
+          "partyName": "QA Test Customer 4",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-04-PART1",
+          "type": "PR",
+          "qty": 10,
+          "amount": 1180,
+          "partyPo": "QA-PO-4"
+        }
+      ],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "amount": 1180,
+          "tds": 0,
+          "mode": "Cash",
+          "paymentType": "100% Payment",
+          "utr": "QA-PREPAID"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-03",
+      "doNo": "QA-20261219-03",
+      "po": "QA-PO-3",
+      "party": "QA Test Customer 3",
+      "product": "QA Refractory",
+      "firm": "RKL",
+      "term": 1,
+      "qty": 10,
+      "rate": 100,
+      "advance": 100,
+      "retention": 0,
+      "delivered": 10,
+      "complete": "2026-12-18",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-03-ADV",
+          "type": "Advance PI",
+          "amount": 1180,
+          "qty": 10,
+          "paymentType": "100% Payment",
+          "uniqueNo": "QA-20261219-03-ADV",
+          "partyPo": "QA-PO-3",
+          "partyName": "QA Test Customer 3",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "QA-20261219-03-ADV",
+          "amount": 1180,
+          "tds": 0,
+          "mode": "RTGS",
+          "utr": "QA-UTR-3",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-3",
+          "transport": 25,
+          "gstType": "Yes (18%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ],
+      "ship": [
+        {
+          "date": "2026-12-18",
+          "qty": 10
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-02",
+      "doNo": "QA-20261219-02",
+      "po": "QA-PO-2",
+      "party": "QA Test Customer 2",
+      "product": "QA Refractory",
+      "firm": "Madhya",
+      "term": 0,
+      "qty": 10,
+      "rate": 100,
+      "advance": 20,
+      "retention": 0,
+      "delivered": 0,
+      "complete": "",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-02-DOC",
+          "part": "QA-20261219-02-PART1",
+          "type": "PR",
+          "amount": 590,
+          "qty": 5,
+          "paymentType": "Part Payment",
+          "uniqueNo": "QA-20261219-02-DOC",
+          "partyPo": "QA-PO-2",
+          "partyName": "QA Test Customer 2",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-02-PART1",
+          "type": "PR",
+          "qty": 5,
+          "amount": 590,
+          "partyPo": "QA-PO-2"
+        }
+      ],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "QA-20261219-02-DOC",
+          "amount": 590,
+          "tds": 0,
+          "mode": "NEFT",
+          "utr": "QA-UTR-2",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-2",
+          "transport": 25,
+          "gstType": "Yes (18%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "QA-20261219-01",
+      "doNo": "QA-20261219-01",
+      "po": "QA-PO-1",
+      "party": "QA Test Customer 1",
+      "product": "QA Refractory",
+      "firm": "Purab",
+      "term": 0,
+      "qty": 10,
+      "rate": 100,
+      "advance": 20,
+      "retention": 0,
+      "delivered": 10,
+      "complete": "2026-12-18",
+      "docs": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-01-DOC",
+          "part": "QA-20261219-01-PART1",
+          "type": "PI",
+          "amount": 1180,
+          "qty": 10,
+          "paymentType": "100% Payment",
+          "uniqueNo": "QA-20261219-01-DOC",
+          "partyPo": "QA-PO-1",
+          "partyName": "QA Test Customer 1",
+          "lastDate": "2026-12-28"
+        }
+      ],
+      "parts": [
+        {
+          "date": "2026-12-18",
+          "id": "QA-20261219-01-PART1",
+          "type": "PI",
+          "qty": 10,
+          "amount": 1180,
+          "partyPo": "QA-PO-1"
+        }
+      ],
+      "pay": [
+        {
+          "date": "2026-12-18",
+          "ref": "QA-20261219-01-DOC",
+          "amount": 1180,
+          "tds": 0,
+          "mode": "RTGS",
+          "utr": "QA-UTR-1",
+          "paymentType": "100% Payment",
+          "partyPo": "QA-PO-1",
+          "transport": 25,
+          "gstType": "Yes (18%)",
+          "link": "https://example.com/qa-receipt.pdf"
+        }
+      ],
+      "ship": [
+        {
+          "date": "2026-12-18",
+          "qty": 10
+        }
+      ]
+    }
+  ],
+  "generatedPis": [
+    {
+      "date": "2026-12-18",
+      "savedId": "QA-20261219-09-GPI",
+      "invoiceNo": "QA/PI/2026-27/9",
+      "invoiceDate": "2026-12-18",
+      "firm": "RKL",
+      "orderId": "QA-20261219-09",
+      "orderNo": "QA-PO-9",
+      "docId": "QA-20261219-09-DOC",
+      "partId": "QA-20261219-09-PART1",
+      "buyerName": "QA Test Customer 9",
+      "piQty": 10,
+      "totalInvoice": 1180
+    },
+    {
+      "date": "2026-12-18",
+      "savedId": "QA-20261219-07-GPI",
+      "invoiceNo": "QA/PI/2026-27/7",
+      "invoiceDate": "2026-12-18",
+      "firm": "Purab",
+      "orderId": "QA-20261219-07",
+      "orderNo": "QA-PO-7",
+      "docId": "QA-20261219-07-DOC",
+      "partId": "QA-20261219-07-PART1",
+      "buyerName": "QA Test Customer 7",
+      "piQty": 10,
+      "totalInvoice": 1000
+    },
+    {
+      "date": "2026-12-18",
+      "savedId": "QA-20261219-01-GPI",
+      "invoiceNo": "QA/PI/2026-27/1",
+      "invoiceDate": "2026-12-18",
+      "firm": "Purab",
+      "orderId": "QA-20261219-01",
+      "orderNo": "QA-PO-1",
+      "docId": "QA-20261219-01-DOC",
+      "partId": "QA-20261219-01-PART1",
+      "buyerName": "QA Test Customer 1",
+      "piQty": 10,
+      "totalInvoice": 1180
+    }
+  ],
+  "revision": "audit-export"
+}

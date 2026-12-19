@@ -1,0 +1,25 @@
+{
+  "snapshotCount": 10,
+  "pages": [
+    {
+      "page": "Orders",
+      "rendered": true
+    },
+    {
+      "page": "Type Of Payment",
+      "rendered": true
+    }
+  ],
+  "errors": [],
+  "paymentRouteOptions": [
+    {
+      "value": "PI",
+      "label": "Proforma Invoice"
+    },
+    {
+      "value": "PR",
+      "label": "Payment Reminder"
+    }
+  ],
+  "bodyText": "Passary\nProforma Invoice System\nWORKSPACE\nDashboard\nOrders\nDelivery\nPayment reminders\nOPERATIONS\nType Of Payment\nPartly Proforma Invoice\nGenerate Proforma Invoice\nPartly Payment Reminder\nCollections\nADMINISTRATION\nUser Access\nLocal preview\nRefresh data\nSign out\nFinance\nType Of Payment\nAll Firms\n19 Dec 2026\nSA\nSign out\nType Of Payment\nSelect Proforma Invoice or Payment Reminder and enter the quantity for orders with remaining balance · Local preview · Sample data\nPending\n4\nHistory\n7\nPending · Type Of Payment 4\nAll stages\nPayment type\n\tParty / PO\tOrder no.\tFirm\tPlanned\tStatus\tProduct\tType Of Proforma Invoice\tOrder Value\tCollected Amount\tBalance\tQty\tAction\n\n\t\nQT\nQA Test Customer 10\nQA-PO-10\n1 item\n\tQA-20261219-10\tPurab\t21 Dec 2026\tPending\tQA Refractory\tPartly Advance\t₹1,180.00\t₹354.00\t₹826.00\t10\t\nUpdate Payment Type\n\n\n\t\nQT\nQA Test Customer 8\nQA-PO-8\n1 item\n\tQA-20261219-08\tMadhya\t21 Dec 2026\tPending\tQA Refractory\tPartly Advance\t₹1,180.00\t₹1,050.00\t₹130.00\t10\t\nUpdate Payment Type\n\n\n\t\nQT\nQA Test Customer 7\nQA-PO-7\n1 item\n\tQA-20261219-07\tPurab\t21 Dec 2026\tPending\tQA Refractory\tPartly Advance\t₹1,180.00\t₹1,000.00\t₹180.00\t10\t\nUpdate Payment Type\n\n\n\t\nQT\nQA Test Customer 2\nQA-PO-2\n1 item\n\tQA-20261219-02\tMadhya\t21 Dec 2026\tPending\tQA Refractory\tPartly Advance\t₹1,180.00\t₹590.00\t₹590.00\t10\t\nUpdate Payment Type\nShowing 1–4 of 4\nRows\n10\n25\n50\n100\nPrev\n1\nNext\nType Of Payment\nQA-20261219-10 · Purab · QA Test Customer 10 · QA-PO-10 · Partly Advance\nParty PO\nQA-PO-10 (1 item)\nPO Order Value\n₹1,180.00\nCollected\n₹354.00\nPO Balance\n₹826.00\nQA-20261219-10 · QA Refractory (10 MT × ₹100.00)\n₹1,180.00 · Bal ₹826.00\nParty Po No\nType\nProforma Invoice\nPayment Reminder\nQty\nGST\nYes\nNo\nGST %\n5%\n10%\n12%\n18%\n28%\nPO Total Amount (incl. 18% GST)\nCancel\nSubmit"
+}

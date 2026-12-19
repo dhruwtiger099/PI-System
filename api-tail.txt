@@ -1,0 +1,19 @@
+// Optional API-only project. Never add the UI or other public handlers.
+function doPost(e) {
+ function reply(v){return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON)}
+ try {
+   const key=PropertiesService.getScriptProperties().getProperty('PMMPL_KEY')
+   if(!key||!/^[0-9a-f]{64}$/.test(key))throw Error()
+   const {message,signature}=JSON.parse(e.postData.contents)
+   if(typeof message!=='string'||message.length>15000000||typeof signature!=='string')throw Error()
+   const expected=Utilities.base64Encode(Utilities.computeHmacSha256Signature(message,key,Utilities.Charset.UTF_8))
+   let diff=expected.length^signature.length
+   for(let i=0;i<expected.length;i++)diff|=expected.charCodeAt(i)^signature.charCodeAt(i)
+   if(diff!==0)throw Error()
+   const {time,method,payload}=JSON.parse(message)
+   if(!Number.isFinite(time)||Math.abs(Date.now()-time)>90000||!['loadOrders','saveEntry'].includes(method))throw Error()
+   try{
+     return reply({data:method==='loadOrders'?loadOrders():saveEntry(payload)})
+   }catch(err){return reply({error:err.message})}
+ }catch(err){return reply({error:'Request rejected. Check the server key and clock.'})}
+}
